@@ -16,3 +16,34 @@ updates:
           - "*"
     commit-message:
       prefix: chore(ci)
+
+  - package-ecosystem: npm
+    directory: /front
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    groups:
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+      # applies-to の既定は version-updates のため、脆弱性の修正は別に書く。
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    # メジャー更新は 1 件ずつ PR になるため対象外にし、上げるときに issue を立てて扱う。
+    # update-types の指定は通常の更新にだけ効き、脆弱性の修正 PR は止まらない。
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+    commit-message:
+      prefix: chore(deps)
